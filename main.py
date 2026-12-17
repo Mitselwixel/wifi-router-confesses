@@ -15,15 +15,11 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE)
-    try:
-        # The grader collects outputs as a different user.
-        os.chmod(path, 0o644)
-    except OSError:
-        pass
 
 
 if __name__ == "__main__":
